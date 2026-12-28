@@ -5,7 +5,8 @@ import { confirmar, sucesso, erro, Alerta } from "./alertas.js";
 const BUCKET="documentos-solicitacoes";
 const ATUALIZAR_DOCUMENTOS="sg-documentos-atualizar";
 const ABONADA_JA_ENVIADA="Já existe um documento enviado para esta abonada.";
-const TIPOS={abonada:"Falta abonada",justificativa:"Justificativa"};
+const TIPOS={abonada:"Falta abonada",justificativa:"Justificativa",tre:"Falta por TRE"};
+const ARQUIVOS={abonada:"Falta_Abonada",justificativa:"Justificativa",tre:"Falta_TRE"};
 const ESTADOS={pendente:"Pendente",em_analise:"Em análise",aprovado:"Aprovado",recusado:"Recusado"};
 const $=id=>document.getElementById(id);
 const el=(tag,classe,texto)=>{const n=document.createElement(tag);if(classe)n.className=classe;if(texto!==undefined)n.textContent=texto;return n;};
@@ -19,7 +20,7 @@ async function baixar(r,b){
         const {data,error}=await supabase.storage.from(BUCKET).download(r.arquivo);
         if(error||!data)throw Error(error?.message||"PDF indisponível.");
         const url=URL.createObjectURL(new Blob([data],{type:"application/pdf"}));
-        const a=el("a");a.href=url;a.download=(r.tipo==="abonada"?"Falta_Abonada":"Justificativa")+"_"+r.data_referencia+".pdf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+        const a=el("a");a.href=url;a.download=(ARQUIVOS[r.tipo]||"Documento")+"_"+r.data_referencia+".pdf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
     }catch(e){await erro(e.message);}finally{b.disabled=false;}
 }
 
@@ -102,7 +103,7 @@ function listaDocumentos({raiz,status,anterior,proxima,carregarConsulta,admin=fa
         try {
             const confirmado = await confirmar(
                 "Remover solicitação?",
-                `A remoção de ${TIPOS[r.tipo].toLowerCase()} de ${fmt(r.data_referencia)} para ${r.nome} é definitiva no portal. O PDF armazenado e o link do Assinador são preservados.`,
+                `A remoção de ${TIPOS[r.tipo]} de ${fmt(r.data_referencia)} para ${r.nome} é definitiva no portal. O PDF armazenado e o link do Assinador são preservados.`,
                 true,
             );
             if (!confirmado) return;

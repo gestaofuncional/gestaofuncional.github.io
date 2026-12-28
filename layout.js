@@ -433,6 +433,13 @@ export async function montarLayout({
         },
 
         {
+            texto: "Falta por TRE",
+            href: "tre.html",
+            simbolo: "justificativa",
+            pagina: "tre"
+        },
+
+        {
             texto: "Férias",
             href: "ferias.html",
             simbolo: "ferias",

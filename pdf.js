@@ -1,5 +1,5 @@
 import { confirmar, sucesso, erro, carregando, fecharAlerta } from './alertas.js';
-import { enviarDocumentoParaAnalise } from './documentos-solicitacoes.js?v=4';
+import { enviarDocumentoParaAnalise } from './documentos-solicitacoes.js?v=8';
 import { PDFDocument, StandardFonts, rgb } from 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm';
 
 export function hoje() {
@@ -72,6 +72,14 @@ export async function gerarPdfJustificativa(d){
     const doc=await modelo('justificativa'), p=doc.getPage(0), fonte=await doc.embedFont(StandardFonts.Helvetica);
     const h=d.horarios.length===1?'no horário de '+d.horarios[0]:'nos horários de '+d.horarios.slice(0,-1).join(', ')+' e '+d.horarios.at(-1);
     const texto=`Eu, Lidiane Santana Da Silva, RF 44.695, Diretora da Divisão Administrativa, lotado na Secretaria de Administração, autorizo a justificativa do ponto eletrônico referente ao dia ${formatarData(d.data)}, ${h} do (a) servidor (a) ${d.nome}, RF ${d.rf}, ocupante do cargo/função de ${d.cargo}, em face de ${d.motivo}.`;
+    bloco(p,fonte,texto,71,178,471,132,12);
+    await anexar(doc,d.anexo);
+    return doc.save();
+}
+export async function gerarPdfTre(d){
+    const doc=await modelo('justificativa'), p=doc.getPage(0), fonte=await doc.embedFont(StandardFonts.Helvetica);
+    const observacao=d.observacao?` Observação: ${d.observacao}`:'';
+    const texto=`Eu, Lidiane Santana Da Silva, RF 44.695, Diretora da Divisão Administrativa, lotado na Secretaria de Administração, autorizo a justificativa da falta do dia ${formatarData(d.data)} do (a) servidor (a) ${d.nome}, RF ${d.rf}, ocupante do cargo/função de ${d.cargo}, em razão de serviços prestados à Justiça Eleitoral (TRE).${observacao}`;
     bloco(p,fonte,texto,71,178,471,132,12);
     await anexar(doc,d.anexo);
     return doc.save();

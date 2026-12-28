@@ -1,7 +1,7 @@
 import { montarLayout } from './layout.js';
 import { supabase } from './supabase.js';
 import { aviso, erro, sucesso, carregando, fecharAlerta } from './alertas.js';
-import { hoje, gerarPdfJustificativa, exibirPdf, limparPdf } from './pdf.js?v=6';
+import { hoje, gerarPdfJustificativa, exibirPdf, limparPdf } from './pdf.js?v=7';
 const $=id=>document.getElementById(id);
 let perfil, ocupado=false;
 function renumerar(){document.querySelectorAll('#listaHorarios .just-horario').forEach((l,i)=>{l.querySelector('label').textContent=`Horário ${i+1} *`;l.querySelector('button').hidden=i===0;});}
@@ -41,7 +41,7 @@ async function iniciar(){try{
         if (!e.target.closest('#resultadoPdf')) limparPdf();
     });
     $('formJustificativa').addEventListener('submit',gerar);$('gerarPdf').type='submit';$('gerarPdf').disabled=false;
-    import("./documentos-solicitacoes.js?v=4")
+    import("./documentos-solicitacoes.js?v=8")
         .then(m=>m.iniciarMeusDocumentos("justificativa",user.id))
         .catch(()=>{
             $("docHistorico").hidden=false;

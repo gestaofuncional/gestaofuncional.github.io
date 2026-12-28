@@ -407,7 +407,7 @@ async function carregarAvisosDashboard() {
 
                 if (!perfil) return;
                 await carregarAvisosDashboard();
-                import("./dashboard-pessoal.js?v=2").then(m=>m.carregarDashboardPessoal(perfil)).catch(()=>{$("resumoPessoal").textContent="Não foi possível carregar o resumo funcional.";});
+                import("./dashboard-pessoal.js?v=3").then(m=>m.carregarDashboardPessoal(perfil)).catch(()=>{$("resumoPessoal").textContent="Não foi possível carregar o resumo funcional.";});
 
                 const nome =
                     perfil.nome || "Usuário";

@@ -1,7 +1,7 @@
 import { montarLayout } from './layout.js';
 import { supabase } from './supabase.js';
 import { confirmar, sucesso, erro, aviso, carregando, fecharAlerta } from './alertas.js';
-import { hoje, formatarData, gerarPdfAbonada, exibirPdf, limparPdf } from './pdf.js?v=6';
+import { hoje, formatarData, gerarPdfAbonada, exibirPdf, limparPdf } from './pdf.js?v=7';
 const $=id=>document.getElementById(id);
 let perfil, ocupado=false;
 function datas(){ $('dataDocumento').value=hoje();$('dataAnalise').value=hoje(); }
@@ -41,7 +41,7 @@ async function iniciar(){try{
     $('gerarPdf').type='button';$('gerarPdf').addEventListener('click',()=>executar(true));$('gerarPdf').disabled=false;
     $('limpar').addEventListener('click',()=>{if(!ocupado){$('dataAbonada').value='';datas();limparPdf();}});
     $('dataAbonada').addEventListener('input',limparPdf);
-    import("./documentos-solicitacoes.js?v=4")
+    import("./documentos-solicitacoes.js?v=8")
         .then(m=>m.iniciarMeusDocumentos("abonada",perfil.id))
         .catch(()=>{
             $("docHistorico").hidden=false;
